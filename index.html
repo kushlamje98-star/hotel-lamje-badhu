@@ -39,7 +39,6 @@
       overflow-x: hidden;
     }
 
-    /* Film Grain Texture */
     body::before {
       content: "";
       position: fixed;
@@ -50,7 +49,6 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Desktop Cursor Label */
     #cursorLabel {
       position: fixed;
       top: 0;
@@ -86,7 +84,6 @@
       transform-style: preserve-3d;
     }
 
-    /* Luxury Hero Header */
     .hero {
       background: radial-gradient(circle at 80% 15%, rgba(201, 162, 75, 0.18), transparent 45%),
                   linear-gradient(155deg, var(--hero-dark) 0%, var(--hero-mid) 100%);
@@ -161,7 +158,6 @@
       transform: translateY(-1px);
     }
 
-    /* Gold-accented Marquee */
     .marquee-wrap {
       background: #0a141d;
       color: #e9e2d2;
@@ -195,7 +191,6 @@
       padding: 28px 26px 32px;
     }
 
-    /* Section Dividers */
     .section-title {
       display: flex;
       align-items: center;
@@ -282,7 +277,6 @@
       border-radius: 999px;
     }
 
-    /* Modern Upload Box */
     .file-box {
       border: 1.5px dashed rgba(201, 162, 75, 0.75);
       border-radius: 12px;
@@ -353,7 +347,6 @@
       color: var(--muted);
     }
 
-    /* QR Modal */
     .modal {
       display: none;
       position: fixed;
@@ -372,4 +365,289 @@
       text-align: center;
       max-width: 340px;
       width: 100%;
-      box-
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+    .modal-content img {
+      width: 220px;
+      height: 220px;
+      margin: 14px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<div id="cursorLabel">VIEW</div>
+
+<div class="card-shell" id="tiltCard">
+  <div class="hero">
+    <div class="logo-badge">HLB</div>
+    <div class="hero-kicker">Raigad • Digital Reception</div>
+    <h1>Hotel Lamje Badhu</h1>
+    <p>Guest Registration &amp; Room Check-In</p>
+    <button type="button" class="qr-btn" data-cursor="OPEN QR" onclick="openQR()">Show Guest Scan QR</button>
+  </div>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>Welcome to Hotel Lamje Badhu</span><span class="dot">✦</span>
+      <span>24/7 Reception</span><span class="dot">✦</span>
+      <span>Fast Digital Check-In</span><span class="dot">✦</span>
+      <span>Free Parking</span><span class="dot">✦</span>
+      <span>Raigad</span><span class="dot">✦</span>
+      <span>Welcome to Hotel Lamje Badhu</span><span class="dot">✦</span>
+      <span>24/7 Reception</span><span class="dot">✦</span>
+      <span>Fast Digital Check-In</span><span class="dot">✦</span>
+      <span>Free Parking</span><span class="dot">✦</span>
+      <span>Raigad</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <form id="lodgingForm">
+    <div class="section-title"><span class="section-num">1</span> Room &amp; Stay Details</div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Room No. <span class="req">*</span></label>
+        <select name="roomNo" id="roomNo" required>
+          <option value="">-- Select Room --</option>
+          <option value="Room 101">Room 101</option>
+          <option value="Room 102">Room 102</option>
+          <option value="Room 103">Room 103</option>
+          <option value="Room 104">Room 104</option>
+          <option value="Room 105">Room 105</option>
+          <option value="Room 106">Room 106</option>
+          <option value="Assign at Reception">Assign at Reception (New Booking)</option>
+        </select>
+        <div id="roomStatusMsg">Checking live availability...</div>
+      </div>
+
+      <div class="field">
+        <label>Status</label>
+        <select name="status">
+          <option value="Checked-In">Checked-In</option>
+          <option value="Advance Booking">Advance Booking</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Check-in Date &amp; Time <span class="req">*</span></label>
+        <input type="datetime-local" name="checkIn" id="checkIn" required />
+      </div>
+
+      <div class="field">
+        <label>Check-out Date &amp; Time</label>
+        <input type="datetime-local" name="checkOut" id="checkOut" />
+      </div>
+    </div>
+
+    <div class="section-title"><span class="section-num">2</span> Guest Information</div>
+
+    <div class="field">
+      <label>Visitor Details / Guest Names <span class="req">*</span></label>
+      <textarea name="visitorNames" placeholder="Enter primary guest name & accompanying guest names" required></textarea>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Mobile Number <span class="req">*</span></label>
+        <input type="tel" name="mobileNumber" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required />
+      </div>
+
+      <div class="field">
+        <label>Vehicle No.</label>
+        <input type="text" name="vehicleNo" placeholder="e.g. MH 06 AB 1234" style="text-transform: uppercase;" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Address <span class="req">*</span></label>
+      <textarea name="address" placeholder="Full residential address / City" required></textarea>
+    </div>
+
+    <div class="section-title"><span class="section-num">3</span> Payment &amp; ID Verification</div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Aadhaar Card Number <span class="req">*</span></label>
+        <input type="text" name="aadhaarNumber" placeholder="12-digit Aadhaar number" maxlength="14" required />
+      </div>
+
+      <div class="field">
+        <label>Room Rate (₹)</label>
+        <input type="number" name="rate" placeholder="e.g. 1500" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>ID Proof Attachment (Aadhaar / Photo / PDF) <span class="req">*</span></label>
+      <div class="file-box">
+        <input type="file" id="idFile" accept="image/*,.pdf" required />
+        <div class="hint">Take a clear photo or upload Aadhaar card (Max 5 MB)</div>
+      </div>
+    </div>
+
+    <button type="submit" id="submitBtn" data-cursor="SUBMIT">Save Guest Details</button>
+    <div id="status"></div>
+  </form>
+
+  <div class="footer-note">Hotel Lamje Badhu • Secure Digital Guest Register</div>
+</div>
+
+<div class="modal" id="qrModal" onclick="this.style.display='none'">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <h3 style="margin:0 0 4px; font-family:'Playfair Display',serif;">Hotel Lamje Badhu</h3>
+    <p style="margin:0; font-size:0.84rem; color:#64707d;">Scan to fill check-in details</p>
+    <img id="qrImg" alt="Form QR Code" />
+    <p id="qrUrlText" style="font-size:0.74rem; color:#4b5563; word-break:break-all;"></p>
+    <button type="button" onclick="window.print()" style="padding:9px 18px; background:#101f2b; color:#f9efd6; border:1px solid #c9a24b; border-radius:8px; cursor:pointer; font-weight:600;">Print QR</button>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby3awQd0t9Lifr598Az7o9Jw7XiXLhEzIKt9kuD5HpemIbjxzALKJHFbvbs9yRDGxa8/exec";
+
+  function setDefaultCheckIn() {
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    document.getElementById("checkIn").value = now.toISOString().slice(0, 16);
+  }
+
+  async function loadOccupiedRooms() {
+    const select = document.getElementById("roomNo");
+    const msg = document.getElementById("roomStatusMsg");
+    try {
+      const res = await fetch(SCRIPT_URL);
+      const data = await res.json();
+      const occupied = data.occupiedRooms || [];
+
+      Array.from(select.options).forEach(opt => {
+        if (!opt.value || opt.value === "Assign at Reception") return;
+        if (occupied.includes(opt.value)) {
+          opt.disabled = true;
+          opt.textContent = opt.value + " (Occupied)";
+        } else {
+          opt.disabled = false;
+          opt.textContent = opt.value;
+        }
+      });
+
+      msg.textContent = occupied.length
+        ? occupied.length + " room(s) currently occupied."
+        : "All 6 rooms available.";
+    } catch (e) {
+      msg.textContent = "Could not verify live room status.";
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    setDefaultCheckIn();
+    loadOccupiedRooms();
+  });
+
+  function openQR() {
+    const currentUrl = window.location.href;
+    document.getElementById("qrImg").src =
+      "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=" + encodeURIComponent(currentUrl);
+    document.getElementById("qrUrlText").textContent = currentUrl;
+    document.getElementById("qrModal").style.display = "flex";
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(",")[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  document.getElementById("lodgingForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const status = document.getElementById("status");
+    const btn = document.getElementById("submitBtn");
+    const fileInput = document.getElementById("idFile");
+
+    if (fileInput.files[0] && fileInput.files[0].size > 5 * 1024 * 1024) {
+      status.className = "error";
+      status.textContent = "File size must be under 5 MB.";
+      return;
+    }
+
+    btn.disabled = true;
+    status.className = "loading";
+    status.textContent = "Uploading ID & saving details...";
+
+    try {
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+
+      if (fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        const ext = file.name.split(".").pop();
+        const safeName = (payload.visitorNames || "Guest").replace(/[^a-zA-Z0-9]/g, "_").slice(0, 25);
+        payload.fileName = `${payload.roomNo}_${safeName}_${Date.now()}.${ext}`;
+        payload.fileType = file.type;
+        payload.fileData = await fileToBase64(file);
+      }
+
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify(payload)
+      });
+
+      status.className = "success";
+      status.textContent = "Guest details & ID saved successfully!";
+      form.reset();
+      setDefaultCheckIn();
+      loadOccupiedRooms();
+    } catch (err) {
+      status.className = "error";
+      status.textContent = "Something went wrong. Please try again.";
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  const card = document.getElementById("tiltCard");
+  if (window.matchMedia("(pointer: fine)").matches) {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(1000px) rotateX(${(-y * 2.2).toFixed(2)}deg) rotateY(${(x * 2.2).toFixed(2)}deg)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+    });
+  }
+
+  const cursorLabel = document.getElementById("cursorLabel");
+  if (window.matchMedia("(pointer: fine)").matches) {
+    document.addEventListener("mousemove", (e) => {
+      cursorLabel.style.left = e.clientX + "px";
+      cursorLabel.style.top = (e.clientY - 26) + "px";
+    });
+    document.querySelectorAll("[data-cursor]").forEach((el) => {
+      el.addEventListener("mouseenter", () => {
+        cursorLabel.textContent = el.getAttribute("data-cursor");
+        cursorLabel.classList.add("visible");
+      });
+      el.addEventListener("mouseleave", () => {
+        cursorLabel.classList.remove("visible");
+      });
+    });
+  }
+
+  window.addEventListener("scroll", () => {
+    document.body.style.background = window.scrollY > 180 ? "var(--bg-end)" : "var(--bg-start)";
+  });
+</script>
+
+</body>
+</html>
