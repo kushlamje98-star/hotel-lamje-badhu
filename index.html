@@ -3,61 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hotel Lamje Badhu - Guest Check-In</title>
+  <title>Hotel Lamje Badhu — Guest Check-In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #1e3a5f;
-      --primary-light: #2b5284;
-      --accent: #f59e0b;
-      --bg: #eef2f6;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #d1d5db;
+      --bg-start: #f6f4ef;
+      --bg-end: #e9e4d9;
+      --surface: #ffffff;
+      --hero-dark: #101f2b;
+      --hero-mid: #193245;
+      --gold: #c9a24b;
+      --gold-soft: #f3e8cf;
+      --text: #1b242c;
+      --muted: #64707d;
+      --border: #dfe3e8;
+      --input-bg: #fafbfc;
+      --radius: 14px;
     }
 
     * {
       box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     body {
       margin: 0;
-      background: var(--bg);
+      min-height: 100vh;
+      background: var(--bg-start);
       color: var(--text);
-      padding: 24px 16px 48px;
+      padding: 28px 14px 56px;
       transition: background 0.6s ease;
       position: relative;
       overflow-x: hidden;
     }
 
-    /* Film Grain Overlay */
+    /* Film Grain Texture */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 999;
-      opacity: 0.04;
+      opacity: 0.035;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Floating Cursor Label (Desktop only) */
+    /* Desktop Cursor Label */
     #cursorLabel {
       position: fixed;
       top: 0;
       left: 0;
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.65rem;
+      background: var(--hero-dark);
+      color: var(--gold);
+      border: 1px solid rgba(201, 162, 75, 0.45);
+      font-size: 0.64rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       padding: 5px 10px;
-      border-radius: 99px;
+      border-radius: 999px;
       pointer-events: none;
       z-index: 1000;
       opacity: 0;
-      transform: translate(-50%, -50%) scale(0.8);
+      transform: translate(-50%, -50%) scale(0.85);
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
     #cursorLabel.visible {
@@ -65,380 +74,9 @@
       transform: translate(-50%, -50%) scale(1);
     }
 
-    .container {
-      max-width: 560px;
+    .card-shell {
+      max-width: 640px;
       margin: 0 auto;
-      background: var(--card);
-      border-radius: 16px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
-      overflow: hidden;
-      transition: transform 0.15s ease-out, box-shadow 0.25s ease;
-      transform-style: preserve-3d;
-    }
-
-    .header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-light));
-      color: white;
-      padding: 26px 20px 22px;
-      text-align: center;
-      position: relative;
-    }
-    .header h1 {
-      margin: 0;
-      font-size: 1.55rem;
-      letter-spacing: -0.01em;
-    }
-    .header p {
-      margin: 6px 0 0;
-      font-size: 0.88rem;
-      opacity: 0.9;
-    }
-
-    .qr-btn {
-      margin-top: 14px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      color: white;
-      padding: 7px 16px;
-      border-radius: 20px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-    .qr-btn:hover {
-      background: rgba(255, 255, 255, 0.28);
-      transform: translateY(-1px);
-    }
-
-    /* Marquee Strip */
-    .marquee-wrap {
-      background: #0f2540;
-      color: #e2e8f0;
-      overflow: hidden;
-      white-space: nowrap;
-      padding: 8px 0;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
-    .marquee-track {
-      display: inline-block;
-      animation: marqueeScroll 18s linear infinite;
-    }
-    .marquee-track span {
-      margin: 0 18px;
-    }
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    form {
-      padding: 22px 20px 24px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    @media (max-width: 480px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
-
-    .field {
-      margin-bottom: 15px;
-    }
-    label {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: #374151;
-    }
-    label span.req {
-      color: #dc2626;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      background: #fff;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
-    }
-    textarea {
-      resize: vertical;
-      min-height: 68px;
-    }
-
-    .file-box {
-      border: 1.5px dashed #9ca3af;
-      border-radius: 8px;
-      padding: 14px;
-      text-align: center;
-      background: #f9fafb;
-    }
-    .file-box input[type="file"] {
-      border: none;
-      padding: 0;
-      background: transparent;
-      font-size: 0.88rem;
-    }
-    .hint {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    button[type="submit"] {
-      width: 100%;
-      padding: 14px;
-      background: var(--primary);
-      color: white;
-      border: none;
-      border-radius: 9px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 6px;
-      transition: background 0.2s ease, transform 0.15s ease;
-    }
-    button[type="submit"]:hover {
-      background: var(--primary-light);
-      transform: translateY(-1px);
-    }
-    button[type="submit"]:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    #roomStatusMsg {
-      font-size: 0.78rem;
-      color: #0369a1;
-      margin-top: 4px;
-    }
-
-    #status {
-      margin-top: 14px;
-      text-align: center;
-      font-weight: 600;
-      font-size: 0.92rem;
-      padding: 10px;
-      border-radius: 8px;
-      display: none;
-    }
-    #status.success { display: block; background: #dcfce7; color: #166534; }
-    #status.error { display: block; background: #fee2e2; color: #991b1b; }
-    #status.loading { display: block; background: #e0f2fe; color: #075985; }
-
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.6);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 99;
-    }
-    .modal-content {
-      background: white;
-      padding: 24px;
-      border-radius: 14px;
-      text-align: center;
-      max-width: 340px;
-      width: 100%;
-    }
-    .modal-content img {
-      width: 220px;
-      height: 220px;
-      margin: 12px 0;
-    }
-  </style>
-</head>
-<body>
-
-<div id="cursorLabel">VIEW</div>
-
-<div class="container" id="tiltCard">
-  <div class="header">
-    <h1>Hotel Lamje Badhu</h1>
-    <p>Raigad • Guest Registration & Room Booking</p>
-    <button type="button" class="qr-btn" data-cursor="VIEW" onclick="openQR()">Show Guest Scan QR</button>
-  </div>
-
-  <div class="marquee-wrap">
-    <div class="marquee-track">
-      <span>★ Welcome to Hotel Lamje Badhu</span>
-      <span>• 24/7 Reception</span>
-      <span>• Quick Digital Check-In</span>
-      <span>• Free Parking</span>
-      <span>• Raigad</span>
-      <span>★ Welcome to Hotel Lamje Badhu</span>
-      <span>• 24/7 Reception</span>
-      <span>• Quick Digital Check-In</span>
-      <span>• Free Parking</span>
-      <span>• Raigad</span>
-    </div>
-  </div>
-
-  <form id="lodgingForm">
-    <div class="grid-2">
-      <div class="field">
-        <label>Room No. <span class="req">*</span></label>
-        <select name="roomNo" id="roomNo" required>
-          <option value="">-- Select Room --</option>
-          <option value="Room 101">Room 101</option>
-          <option value="Room 102">Room 102</option>
-          <option value="Room 103">Room 103</option>
-          <option value="Room 104">Room 104</option>
-          <option value="Room 105">Room 105</option>
-          <option value="Room 106">Room 106</option>
-          <option value="Assign at Reception">Assign at Reception (New Booking)</option>
-        </select>
-        <div id="roomStatusMsg">Checking live room availability...</div>
-      </div>
-
-      <div class="field">
-        <label>Mobile Number <span class="req">*</span></label>
-        <input type="tel" name="mobileNumber" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required />
-      </div>
-    </div>
-
-    <div class="field">
-      <label>Visitor Details / Guest Names <span class="req">*</span></label>
-      <textarea name="visitorNames" placeholder="Enter primary guest name & accompanying guest names" required></textarea>
-    </div>
-
-    <div class="grid-2">
-      <div class="field">
-        <label>Aadhaar Card Number <span class="req">*</span></label>
-        <input type="text" name="aadhaarNumber" placeholder="12-digit Aadhaar number" maxlength="14" required />
-      </div>
-
-      <div class="field">
-        <label>Vehicle No.</label>
-        <input type="text" name="vehicleNo" placeholder="e.g. MH 06 AB 1234" style="text-transform: uppercase;" />
-      </div>
-    </div>
-
-    <div class="field">
-      <label>Address <span class="req">*</span></label>
-      <textarea name="address" placeholder="Full residential address / City" required></textarea>
-    </div>
-
-    <div class="grid-2">
-      <div class="field">
-        <label>Check-in Date & Time <span class="req">*</span></label>
-        <input type="datetime-local" name="checkIn" id="checkIn" required />
-      </div>
-
-      <div class="field">
-        <label>Check-out Date & Time</label>
-        <input type="datetime-local" name="checkOut" id="checkOut" />
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="field">
-        <label>Room Rate (₹)</label>
-        <input type="number" name="rate" placeholder="e.g. 1500" />
-      </div>
-
-      <div class="field">
-        <label>Status</label>
-        <select name="status">
-          <option value="Checked-In">Checked-In</option>
-          <option value="Advance Booking">Advance Booking</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="field">
-      <label>ID Proof Attachment (Aadhaar / Photo / PDF) <span class="req">*</span></label>
-      <div class="file-box">
-        <input type="file" id="idFile" accept="image/*,.pdf" required />
-        <div class="hint">Take a photo or upload Aadhaar card (Max 5 MB)</div>
-      </div>
-    </div>
-
-    <button type="submit" id="submitBtn" data-cursor="SAVE">Save Guest Details</button>
-    <div id="status"></div>
-  </form>
-</div>
-
-<!-- QR Code Modal -->
-<div class="modal" id="qrModal" onclick="this.style.display='none'">
-  <div class="modal-content" onclick="event.stopPropagation()">
-    <h3 style="margin:0 0 4px;">Hotel Lamje Badhu</h3>
-    <p style="margin:0; font-size:0.85rem; color:#6b7280;">Scan to fill check-in details</p>
-    <img id="qrImg" alt="Form QR Code" />
-    <p id="qrUrlText" style="font-size:0.75rem; color:#4b5563; word-break:break-all;"></p>
-    <button type="button" onclick="window.print()" style="padding:8px 16px; background:#1e3a5f; color:#fff; border:none; border-radius:6px; cursor:pointer;">Print QR</button>
-  </div>
-</div>
-
-<script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby3awQd0t9Lifr598Az7o9Jw7XiXLhEzIKt9kuD5HpemIbjxzALKJHFbvbs9yRDGxa8/exec";
-
-  function setDefaultCheckIn() {
-    const now = new Date();
-    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-    document.getElementById("checkIn").value = now.toISOString().slice(0, 16);
-  }
-
-  async function loadOccupiedRooms() {
-    const select = document.getElementById("roomNo");
-    const msg = document.getElementById("roomStatusMsg");
-    try {
-      const res = await fetch(SCRIPT_URL);
-      const data = await res.json();
-      const occupied = data.occupiedRooms || [];
-
-      Array.from(select.options).forEach(opt => {
-        if (!opt.value || opt.value === "Assign at Reception") return;
-        if (occupied.includes(opt.value)) {
-          opt.disabled = true;
-          opt.textContent = opt.value + " (Occupied)";
-        } else {
-          opt.disabled = false;
-          opt.textContent = opt.value;
-        }
-      });
-
-      msg.textContent = occupied.length
-        ? occupied.length + " room(s) currently occupied."
-        : "All 6 rooms available.";
-    } catch (e) {
-      msg.textContent = "Could not verify live room status.";
-    }
-  }
-
-  window.addEventListener("DOMContentLoaded", () => {
-    setDefaultCheckIn();
-    loadOccupiedRooms();
-  });
-
-  function openQR() {
-    const currentUrl = window.location.href;
-    document.getElementById("qrImg").src =
-      "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=" + encodeURIComponent(currentUrl);
-    document.getElementById("qrUrlText").textContent = currentUrl;
-    document.getElementById("qrModal").style.display = "flex";
-  }
-
-  function fileToBase64(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result.split(",")[1]);
-      reader.onerror
+      background: var(--surface);
+      border-radius: 22px;
+      box-shadow:
