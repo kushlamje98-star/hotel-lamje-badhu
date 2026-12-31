@@ -1,83 +1,583 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hotel Lamje Badhu — Guest Check-In</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-start: #f6f4ef;
-      --bg-end: #e9e4d9;
-      --surface: #ffffff;
-      --hero-dark: #101f2b;
-      --hero-mid: #193245;
-      --gold: #c9a24b;
-      --gold-soft: #f3e8cf;
-      --text: #1b242c;
-      --muted: #64707d;
-      --border: #dfe3e8;
-      --input-bg: #fafbfc;
-      --radius: 14px;
+border: 1px solid rgba(201, 162, 75, 0.25);
+      overflow: hidden;
+      transition: transform 0.18s ease-out;
+      transform-style: preserve-3d;
     }
 
-    * {
-      box-sizing: border-box;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: var(--bg-start);
-      color: var(--text);
-      padding: 28px 14px 56px;
-      transition: background 0.6s ease;
+    /* Luxury Hero Header */
+    .hero {
+      background: radial-gradient(circle at 80% 15%, rgba(201, 162, 75, 0.18), transparent 45%),
+                  linear-gradient(155deg, var(--hero-dark) 0%, var(--hero-mid) 100%);
+      color: #fff;
+      padding: 34px 28px 28px;
+      text-align: center;
       position: relative;
-      overflow-x: hidden;
     }
 
-    /* Film Grain Texture */
-    body::before {
-      content: "";
+    .logo-badge {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(201, 162, 75, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      overflow: hidden;
+    }
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-kicker {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .hero p {
+      margin: 8px 0 0;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .qr-btn {
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(201, 162, 75, 0.55);
+      color: #f8ecd0;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .qr-btn:hover {
+      background: var(--gold);
+      color: var(--hero-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Gold-accented Marquee */
+    .marquee-wrap {
+      background: #0a141d;
+      color: #e9e2d2;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 9px 0;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-top: 1px solid rgba(201, 162, 75, 0.25);
+      border-bottom: 1px solid rgba(201, 162, 75, 0.25);
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: marqueeScroll 22s linear infinite;
+    }
+    .marquee-track span {
+      margin: 0 18px;
+    }
+    .marquee-track .dot {
+      color: var(--gold);
+      margin: 0 2px;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    form {
+      padding: 28px 26px 32px;
+    }
+
+    /* Section Dividers */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--hero-mid);
+      margin: 24px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #eef0f3;
+    }
+    .section-title:first-of-type {
+      margin-top: 0;
+    }
+    .section-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      color: #8a6719;
+      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      form { padding: 22px 18px 26px; }
+      .hero h1 { font-size: 1.65rem; }
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #2f3b46;
+    }
+    label span.req {
+      color: #c2410c;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.93rem;
+      background: var(--input-bg);
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 162, 75, 0.18);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 74px;
+    }
+
+    #roomStatusMsg {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #0e5a6d;
+      background: #eaf6f9;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Modern Upload Box */
+    .file-box {
+      border: 1.5px dashed rgba(201, 162, 75, 0.75);
+      border-radius: 12px;
+      padding: 18px 14px;
+      text-align: center;
+      background: #fcfaf4;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .file-box:hover {
+      border-color: var(--gold);
+      background: #f8f3e6;
+    }
+    .file-box input[type="file"] {
+      border: none;
+      padding: 0;
+      background: transparent;
+      font-size: 0.86rem;
+      box-shadow: none;
+    }
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, var(--hero-dark), var(--hero-mid));
+      color: #f9efd6;
+      border: 1px solid rgba(201, 162, 75, 0.5);
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 10px 24px rgba(16, 31, 43, 0.18);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    button[type="submit"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(16, 31, 43, 0.24);
+    }
+    button[type="submit"]:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    #status {
+      margin-top: 16px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 12px;
+      border-radius: 10px;
+      display: none;
+    }
+    #status.success { display: block; background: #e6f7ed; color: #166534; border: 1px solid #bbf7d0; }
+    #status.error { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    #status.loading { display: block; background: #eef6fc; color: #0c4a6e; border: 1px solid #bae6fd; }
+
+    .footer-note {
+      text-align: center;
+      padding: 0 20px 22px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* QR Modal */
+    .modal {
+      display: none;
       position: fixed;
       inset: 0;
-      pointer-events: none;
-      z-index: 999;
-      opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background: rgba(10, 20, 29, 0.7);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1001;
+    }
+    .modal-content {
+      background: white;
+      padding: 26px;
+      border-radius: 18px;
+      text-align: center;
+      max-width: 340px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+    .modal-content img {
+      width: 220px;
+      height: 220px;
+      margin: 14px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<div id="cursorLabel">VIEW</div>
+
+<div class="card-shell" id="tiltCard">
+  <div class="hero">
+    <!-- To use your actual logo image, upload logo.png to GitHub and replace HLB below with: <img src="logo.png" alt="Hotel Lamje Badhu Logo" /> -->
+    <div class="logo-badge">HLB</div>
+    <div class="hero-kicker">Raigad • Digital Reception</div>
+    <h1>Hotel Lamje Badhu</h1>
+    <p>Guest Registration &amp; Room Check-In</p>
+    <button type="button" class="qr-btn" data-cursor="OPEN QR" onclick="openQR()">Show Guest Scan QR</button>
+  </div>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>Welcome to Hotel Lamje Badhu</span><span class="dot">✦</span>
+      <span>24/7 Reception</span><span class="dot">✦</span>
+      <span>Fast Digital Check-In</span><span class="dot">✦</span>
+      <span>Free Parking</span><span class="dot">✦</span>
+      <span>Raigad</span><span class="dot">✦</span>
+      <span>Welcome to Hotel Lamje Badhu</span><span class="dot">✦</span>
+      <span>24/7 Reception</span><span class="dot">✦</span>
+      <span>Fast Digital Check-In</span><span class="dot">✦</span>
+      <span>Free Parking</span><span class="dot">✦</span>
+      <span>Raigad</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <form id="lodgingForm">
+    <div class="section-title"><span class="section-num">1</span> Room &amp; Stay Details</div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Room No. <span class="req">*</span></label>
+        <select name="roomNo" id="roomNo" required>
+          <option value="">-- Select Room --</option>
+          <option value="Room 101">Room 101</option>
+          <option value="Room 102">Room 102</option>
+          <option value="Room 103">Room 103</option>
+          <option value="Room 104">Room 104</option>
+          <option value="Room 105">Room 105</option>
+          <option value="Room 106">Room 106</option>
+          <option value="Assign at Reception">Assign at Reception (New Booking)</option>
+        </select>
+        <div id="roomStatusMsg">Checking live availability...</div>
+      </div>
+
+      <div class="field">
+        <label>Status</label>
+        <select name="status">
+          <option value="Checked-In">Checked-In</option>
+          <option value="Advance Booking">Advance Booking</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Check-in Date &amp; Time <span class="req">*</span></label>
+        <input type="datetime-local" name="checkIn" id="checkIn" required />
+      </div>
+
+      <div class="field">
+        <label>Check-out Date &amp; Time</label>
+        <input type="datetime-local" name="checkOut" id="checkOut" />
+      </div>
+    </div>
+
+    <div class="section-title"><span class="section-num">2</span> Guest Information</div>
+
+    <div class="field">
+      <label>Visitor Details / Guest Names <span class="req">*</span></label>
+      <textarea name="visitorNames" placeholder="Enter primary guest name & accompanying guest names" required></textarea>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Mobile Number <span class="req">*</span></label>
+        <input type="tel" name="mobileNumber" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required />
+      </div>
+
+      <div class="field">
+        <label>Vehicle No.</label>
+        <input type="text" name="vehicleNo" placeholder="e.g. MH 06 AB 1234" style="text-transform: uppercase;" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Address <span class="req">*</span></label>
+      <textarea name="address" placeholder="Full residential address / City" required></textarea>
+    </div>
+
+    <div class="section-title"><span class="section-num">3</span> Payment &amp; ID Verification</div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label>Aadhaar Card Number <span class="req">*</span></label>
+        <input type="text" name="aadhaarNumber" placeholder="12-digit Aadhaar number" maxlength="14" required />
+      </div>
+
+      <div class="field">
+        <label>Room Rate (₹)</label>
+        <input type="number" name="rate" placeholder="e.g. 1500" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>ID Proof Attachment (Aadhaar / Photo / PDF) <span class="req">*</span></label>
+      <div class="file-box">
+        <input type="file" id="idFile" accept="image/*,.pdf" required />
+        <div class="hint">Take a clear photo or upload Aadhaar card (Max 5 MB)</div>
+      </div>
+    </div>
+
+    <button type="submit" id="submitBtn" data-cursor="SUBMIT">Save Guest Details</button>
+    <div id="status"></div>
+  </form>
+
+  <div class="footer-note">Hotel Lamje Badhu • Secure Digital Guest Register</div>
+</div>
+
+<!-- QR Code Modal -->
+<div class="modal" id="qrModal" onclick="this.style.display='none'">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <h3 style="margin:0 0 4px; font-family:'Playfair Display',serif;">Hotel Lamje Badhu</h3>
+    <p style="margin:0; font-size:0.84rem; color:#64707d;">Scan to fill check-in details</p>
+    <img id="qrImg" alt="Form QR Code" />
+    <p id="qrUrlText" style="font-size:0.74rem; color:#4b5563; word-break:break-all;"></p>
+    <button type="button" onclick="window.print()" style="padding:9px 18px; background:#101f2b; color:#f9efd6; border:1px solid #c9a24b; border-radius:8px; cursor:pointer; font-weight:600;">Print QR</button>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby3awQd0t9Lifr598Az7o9Jw7XiXLhEzIKt9kuD5HpemIbjxzALKJHFbvbs9yRDGxa8/exec";
+
+  function setDefaultCheckIn() {
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    document.getElementById("checkIn").value = now.toISOString().slice(0, 16);
+  }
+
+  async function loadOccupiedRooms() {
+    const select = document.getElementById("roomNo");
+    const msg = document.getElementById("roomStatusMsg");
+    try {
+      const res = await fetch(SCRIPT_URL);
+      const data = await res.json();
+      const occupied = data.occupiedRooms || [];
+
+      Array.from(select.options).forEach(opt => {
+        if (!opt.value || opt.value === "Assign at Reception") return;
+        if (occupied.includes(opt.value)) {
+          opt.disabled = true;
+          opt.textContent = opt.value + " (Occupied)";
+        } else {
+          opt.disabled = false;
+          opt.textContent = opt.value;
+        }
+      });
+
+      msg.textContent = occupied.length
+        ? occupied.length + " room(s) currently occupied."
+        : "All 6 rooms available.";
+    } catch (e) {
+      msg.textContent = "Could not verify live room status.";
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    setDefaultCheckIn();
+    loadOccupiedRooms();
+  });
+
+  function openQR() {
+    const currentUrl = window.location.href;
+    document.getElementById("qrImg").src =
+      "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=" + encodeURIComponent(currentUrl);
+    document.getElementById("qrUrlText").textContent = currentUrl;
+    document.getElementById("qrModal").style.display = "flex";
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(",")[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  document.getElementById("lodgingForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const status = document.getElementById("status");
+    const btn = document.getElementById("submitBtn");
+    const fileInput = document.getElementById("idFile");
+
+    if (fileInput.files[0] && fileInput.files[0].size > 5 * 1024 * 1024) {
+      status.className = "error";
+      status.textContent = "File size must be under 5 MB.";
+      return;
     }
 
-    /* Desktop Cursor Label */
-    #cursorLabel {
-      position: fixed;
-      top: 0;
-      left: 0;
-      background: var(--hero-dark);
-      color: var(--gold);
-      border: 1px solid rgba(201, 162, 75, 0.45);
-      font-size: 0.64rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      padding: 5px 10px;
-      border-radius: 999px;
-      pointer-events: none;
-      z-index: 1000;
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.85);
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-    #cursorLabel.visible {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
-    }
+    btn.disabled = true;
+    status.className = "loading";
+    status.textContent = "Uploading ID & saving details...";
 
-    .card-shell {
-      max-width: 640px;
-      margin: 0 auto;
-      background: var(--surface);
-      border-radius: 22px;
-      box-shadow: 0 24px 60px rgba(16, 31, 43, 0.14), 0 2px 6px rgba(16, 31, 43, 0.06);
-      border: 1px solid rgba(201, 162,
+    try {
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+
+      if (fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        const ext = file.name.split(".").pop();
+        const safeName = (payload.visitorNames || "Guest").replace(/[^a-zA-Z0-9]/g, "_").slice(0, 25);
+        payload.fileName = `${payload.roomNo}_${safeName}_${Date.now()}.${ext}`;
+        payload.fileType = file.type;
+        payload.fileData = await fileToBase64(file);
+      }
+
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify(payload)
+      });
+
+      status.className = "success";
+      status.textContent = "Guest details & ID saved successfully!";
+      form.reset();
+      setDefaultCheckIn();
+      loadOccupiedRooms();
+    } catch (err) {
+      status.className = "error";
+      status.textContent = "Something went wrong. Please try again.";
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // Subtle Tilt Card (desktop only)
+  const card = document.getElementById("tiltCard");
+  if (window.matchMedia("(pointer: fine)").matches) {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(1000px) rotateX(${(-y * 2.2).toFixed(2)}deg) rotateY(${(x * 2.2).toFixed(2)}deg)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+    });
+  }
+
+  // Cursor Label (desktop only)
+  const cursorLabel = document.getElementById("cursorLabel");
+  if (window.matchMedia("(pointer: fine)").matches) {
+    document.addEventListener("mousemove", (e) => {
+      cursorLabel.style.left = e.clientX + "px";
+      cursorLabel.style.top = (e.clientY - 26) + "px";
+    });
+    document.querySelectorAll("[data-cursor]").forEach((el) => {
+      el.addEventListener("mouseenter", () => {
+        cursorLabel.textContent = el.getAttribute("data-cursor");
+        cursorLabel.classList.add("visible");
+      });
+      el.addEventListener("mouseleave", () => {
+        cursorLabel.classList.remove("visible");
+      });
+    });
+  }
+
+  // Scroll Color Shift
+  window.addEventListener("scroll", () => {
+    document.body.style.background = window.scrollY > 180 ? "var(--bg-end)" : "var(--bg-start)";
+  });
+</script>
+
+</body>
+</html>
