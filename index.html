@@ -26,7 +26,7 @@
     body { margin: 0; min-height: 100vh; background: var(--bg-start); color: var(--text); padding: 24px 14px 56px; }
 
     .card-shell {
-      max-width: 680px;
+      max-width: 780px;
       margin: 0 auto;
       background: var(--surface);
       border-radius: 22px;
@@ -108,18 +108,35 @@
       color: #0e5a6d; background: #eaf6f9; padding: 3px 9px; border-radius: 999px;
     }
 
-    .member-card {
-      border: 1px solid var(--border);
-      background: #fafaf8;
-      border-radius: 11px;
-      padding: 12px;
+    /* One-Line Additional Member Row */
+    .member-one-line {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1.1fr 1.2fr auto;
+      gap: 8px;
+      align-items: center;
       margin-bottom: 10px;
+      background: #fafaf8;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 10px;
     }
-    .member-row { display: flex; gap: 8px; margin-bottom: 8px; }
-    .member-row button {
-      background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca;
-      border-radius: 8px; padding: 0 12px; cursor: pointer; font-weight: 700;
+    .member-one-line input {
+      padding: 8px 10px;
+      font-size: 0.82rem;
     }
+    .member-one-line button {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 7px 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    @media (max-width: 680px) {
+      .member-one-line { grid-template-columns: 1fr; }
+    }
+
     .add-member-btn {
       background: #f8f3e6; color: #7c5c13; border: 1px dashed var(--gold);
       padding: 9px 14px; border-radius: 9px; font-size: 0.82rem; font-weight: 600;
@@ -240,10 +257,10 @@
       </div>
 
       <div class="field">
-        <label>Additional Members &amp; IDs (Optional)</label>
+        <label>Additional Members (Optional — Name | Mobile | Aadhaar | Document)</label>
         <div id="membersContainer"></div>
-        <button type="button" class="add-member-btn" onclick="addMemberField()">+ Add Member Detail &amp; ID</button>
-        <div class="hint">Add 2–5 member names and optional ID proofs for group bookings (not compulsory).</div>
+        <button type="button" class="add-member-btn" onclick="addMemberField()">+ Add Member Row</button>
+        <div class="hint">Add 2–5 member rows for group bookings if needed (not compulsory).</div>
       </div>
 
       <div class="grid-2">
@@ -310,6 +327,7 @@
     if (tab === "reception") loadHotelData();
   }
 
+  // Block Enter key & strip pasted newlines in Primary Guest Name
   const primaryInput = document.getElementById("primaryGuest");
   primaryInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter") e.preventDefault();
@@ -323,24 +341,23 @@
 
   function addMemberField() {
     const container = document.getElementById("membersContainer");
-    const card = document.createElement("div");
-    card.className = "member-card";
-    card.innerHTML = `
-      <div class="member-row">
-        <input type="text" class="member-name-input" placeholder="Additional member full name" />
-        <button type="button" onclick="this.closest('.member-card').remove()">×</button>
-      </div>
-      <input type="file" class="member-id-input" accept="image/*,.pdf" multiple style="font-size:0.82rem; padding:6px 8px;" />
-      <div class="hint" style="margin-top:4px;">Optional: upload ID proof photo/PDF for this member</div>
+    const row = document.createElement("div");
+    row.className = "member-one-line";
+    row.innerHTML = `
+      <input type="text" class="member-name-input" placeholder="Name" />
+      <input type="tel" class="member-mobile-input" placeholder="Mobile Number" maxlength="10" />
+      <input type="text" class="member-aadhaar-input" placeholder="Aadhaar Card Number" maxlength="14" />
+      <input type="file" class="member-id-input" accept="image/*,.pdf" multiple />
+      <button type="button" onclick="this.parentElement.remove()">×</button>
     `;
-    const inp = card.querySelector(".member-name-input");
-    inp.addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); });
-    inp.addEventListener("paste", (e) => {
+    const nameInp = row.querySelector(".member-name-input");
+    nameInp.addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); });
+    nameInp.addEventListener("paste", (e) => {
       e.preventDefault();
       const text = (e.clipboardData || window.clipboardData).getData("text");
-      inp.value = text.split(/\r?\n/)[0].trim();
+      nameInp.value = text.split(/\r?\n/)[0].trim();
     });
-    container.appendChild(card);
+    container.appendChild(row);
   }
 
   function setDefaultCheckIn() {
@@ -449,12 +466,16 @@
         });
       }
 
-      const memberCards = document.querySelectorAll(".member-card");
-      for (const card of memberCards) {
-        const name = card.querySelector(".member-name-input").value.trim();
-        if (name) extras.push(name);
+      const memberRows = document.querySelectorAll(".member-one-line");
+      for (const row of memberRows) {
+        const name = row.querySelector(".member-name-input").value.trim();
+        const mobile = row.querySelector(".member-mobile-input").value.trim();
+        const aadhaar = row.querySelector(".member-aadhaar-input").value.trim();
+        if (name) {
+          extras.push(`${name} (Mob: ${mobile || "-"}, Aadhaar: ${aadhaar || "-"})`);
+        }
         const safeMember = (name || "Member").replace(/[^a-zA-Z0-9]/g, "_").slice(0, 20);
-        const mFiles = card.querySelector(".member-id-input").files;
+        const mFiles = row.querySelector(".member-id-input").files;
         for (const file of mFiles) {
           if (file.size > 5 * 1024 * 1024) {
             throw new Error("Each file must be under 5 MB.");
