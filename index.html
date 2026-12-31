@@ -52,7 +52,6 @@
     .hero h1 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: 1.9rem; font-weight: 700; }
     .hero p { margin: 6px 0 0; font-size: 0.88rem; color: rgba(255, 255, 255, 0.8); }
 
-    /* Mode Tabs */
     .tabs {
       display: flex;
       background: #0a141d;
@@ -109,7 +108,13 @@
       color: #0e5a6d; background: #eaf6f9; padding: 3px 9px; border-radius: 999px;
     }
 
-    /* Optional Member List */
+    .member-card {
+      border: 1px solid var(--border);
+      background: #fafaf8;
+      border-radius: 11px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
     .member-row { display: flex; gap: 8px; margin-bottom: 8px; }
     .member-row button {
       background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca;
@@ -145,7 +150,6 @@
     #status.error { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
     #status.loading { display: block; background: #eef6fc; color: #0c4a6e; border: 1px solid #bae6fd; }
 
-    /* Reception Guest Cards */
     .guest-card {
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -236,10 +240,10 @@
       </div>
 
       <div class="field">
-        <label>Additional Members (Optional)</label>
+        <label>Additional Members &amp; IDs (Optional)</label>
         <div id="membersContainer"></div>
-        <button type="button" class="add-member-btn" onclick="addMemberField()">+ Add Member Detail</button>
-        <div class="hint">Add 2–5 member names if it's a group booking (not compulsory).</div>
+        <button type="button" class="add-member-btn" onclick="addMemberField()">+ Add Member Detail &amp; ID</button>
+        <div class="hint">Add 2–5 member names and optional ID proofs for group bookings (not compulsory).</div>
       </div>
 
       <div class="grid-2">
@@ -272,10 +276,10 @@
       </div>
 
       <div class="field">
-        <label>ID Proof Attachment (Aadhaar / Photo / PDF) <span class="req">*</span></label>
+        <label>Primary Guest ID Proof(s) — Select One or Multiple <span class="req">*</span></label>
         <div class="file-box">
-          <input type="file" id="idFile" accept="image/*,.pdf" required />
-          <div class="hint">Max 5 MB</div>
+          <input type="file" id="idFile" accept="image/*,.pdf" multiple required />
+          <div class="hint">You can select multiple photos/PDFs (e.g., front &amp; back, or multiple guests). Max 5 MB each.</div>
         </div>
       </div>
 
@@ -306,7 +310,6 @@
     if (tab === "reception") loadHotelData();
   }
 
-  // Block Enter key & strip pasted newlines in Primary Guest Name
   const primaryInput = document.getElementById("primaryGuest");
   primaryInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter") e.preventDefault();
@@ -320,20 +323,24 @@
 
   function addMemberField() {
     const container = document.getElementById("membersContainer");
-    const row = document.createElement("div");
-    row.className = "member-row";
-    row.innerHTML = `
-      <input type="text" class="member-name-input" placeholder="Additional member full name" />
-      <button type="button" onclick="this.parentElement.remove()">×</button>
+    const card = document.createElement("div");
+    card.className = "member-card";
+    card.innerHTML = `
+      <div class="member-row">
+        <input type="text" class="member-name-input" placeholder="Additional member full name" />
+        <button type="button" onclick="this.closest('.member-card').remove()">×</button>
+      </div>
+      <input type="file" class="member-id-input" accept="image/*,.pdf" multiple style="font-size:0.82rem; padding:6px 8px;" />
+      <div class="hint" style="margin-top:4px;">Optional: upload ID proof photo/PDF for this member</div>
     `;
-    const inp = row.querySelector("input");
+    const inp = card.querySelector(".member-name-input");
     inp.addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); });
     inp.addEventListener("paste", (e) => {
       e.preventDefault();
       const text = (e.clipboardData || window.clipboardData).getData("text");
       inp.value = text.split(/\r?\n/)[0].trim();
     });
-    container.appendChild(row);
+    container.appendChild(card);
   }
 
   function setDefaultCheckIn() {
@@ -414,40 +421,68 @@
     const form = e.target;
     const status = document.getElementById("status");
     const btn = document.getElementById("submitBtn");
-    const fileInput = document.getElementById("idFile");
+    const primaryFileInput = document.getElementById("idFile");
 
     btn.disabled = true;
     status.className = "loading";
-    status.textContent = "Uploading ID & saving details...";
+    status.textContent = "Uploading IDs & saving details...";
 
     try {
       const formData = new FormData(form);
       const payload = Object.fromEntries(formData.entries());
       payload.status = "Checked-In";
-      const extras = Array.from(document.querySelectorAll(".member-name-input"))
-        .map(i => i.value.trim()).filter(Boolean);
-      payload.additionalMembers = extras.join(", ");
 
-      if (fileInput.files.length > 0) {
-        const file = fileInput.files[0];
+      const extras = [];
+      const filesToUpload = [];
+      const safePrimary = (payload.primaryGuest || "Guest").replace(/[^a-zA-Z0-9]/g, "_").slice(0, 20);
+
+      for (const file of primaryFileInput.files) {
+        if (file.size > 5 * 1024 * 1024) {
+          throw new Error("Each file must be under 5 MB.");
+        }
         const ext = file.name.split(".").pop();
-        const safeName = (payload.primaryGuest || "Guest").replace(/[^a-zA-Z0-9]/g, "_").slice(0, 25);
-        payload.fileName = `${payload.roomNo}_${safeName}_${Date.now()}.${ext}`;
-        payload.fileType = file.type;
-        payload.fileData = await fileToBase64(file);
+        filesToUpload.push({
+          label: payload.primaryGuest || "Primary Guest",
+          fileName: `${payload.roomNo}_${safePrimary}_${Date.now()}_${Math.floor(Math.random()*1000)}.${ext}`,
+          fileType: file.type,
+          fileData: await fileToBase64(file)
+        });
       }
+
+      const memberCards = document.querySelectorAll(".member-card");
+      for (const card of memberCards) {
+        const name = card.querySelector(".member-name-input").value.trim();
+        if (name) extras.push(name);
+        const safeMember = (name || "Member").replace(/[^a-zA-Z0-9]/g, "_").slice(0, 20);
+        const mFiles = card.querySelector(".member-id-input").files;
+        for (const file of mFiles) {
+          if (file.size > 5 * 1024 * 1024) {
+            throw new Error("Each file must be under 5 MB.");
+          }
+          const ext = file.name.split(".").pop();
+          filesToUpload.push({
+            label: name || "Member",
+            fileName: `${payload.roomNo}_${safeMember}_${Date.now()}_${Math.floor(Math.random()*1000)}.${ext}`,
+            fileType: file.type,
+            fileData: await fileToBase64(file)
+          });
+        }
+      }
+
+      payload.additionalMembers = extras.join(", ");
+      payload.files = filesToUpload;
 
       await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: JSON.stringify(payload) });
 
       status.className = "success";
-      status.textContent = "Guest checked in successfully!";
+      status.textContent = "Guest & " + filesToUpload.length + " ID document(s) saved successfully!";
       form.reset();
       document.getElementById("membersContainer").innerHTML = "";
       setDefaultCheckIn();
       loadHotelData();
     } catch (err) {
       status.className = "error";
-      status.textContent = "Something went wrong. Please try again.";
+      status.textContent = err.message || "Something went wrong. Please try again.";
     } finally {
       btn.disabled = false;
     }
