@@ -595,10 +595,10 @@
   <section id="booking" class="section" style="padding-top:20px;">
     <div class="two-col">
 
-      <!-- Pre-Booking Form connected to existing Apps Script -->
+      <!-- Pre-Booking Form connected to Apps Script + WhatsApp -->
       <div class="panel-card">
         <h3>Pre-Book Your Stay</h3>
-        <p class="panel-sub">Request a room in advance—your booking goes directly to our reception register.</p>
+        <p class="panel-sub">Request a room in advance—your details are saved to our register and sent directly via WhatsApp.</p>
 
         <form id="prebookForm">
           <div class="field">
@@ -637,7 +637,7 @@
           <div class="field">
             <label>Preferred Room</label>
             <select name="roomNo">
-              <option value="Assign at Reception">Any Available Room</option>
+              <option value="Any Available Room">Any Available Room</option>
               <option value="Room 101">Room 101</option>
               <option value="Room 102">Room 102</option>
               <option value="Room 103">Room 103</option>
@@ -652,7 +652,7 @@
             <textarea name="notes" rows="2" placeholder="Optional email or arrival timing"></textarea>
           </div>
 
-          <button type="submit" class="btn-gold submit-full" id="prebookBtn">Send Pre-Booking Request</button>
+          <button type="submit" class="btn-gold submit-full" id="prebookBtn">Send Pre-Booking on WhatsApp</button>
           <div id="prebookStatus"></div>
         </form>
       </div>
@@ -746,8 +746,9 @@
     document.getElementById("prevSlide").addEventListener("click", prevSlide);
     resetTimer();
 
-    // --- Shared Google Apps Script URL ---
+    // --- Shared Google Apps Script URL & WhatsApp Number ---
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby3awQd0t9Lifr598Az7o9Jw7XiXLhEzIKt9kuD5HpemIbjxzALKJHFbvbs9yRDGxa8/exec";
+    const WHATSAPP_NUMBER = "917744819148"; // Primary Contact: Ankush Lamje
 
     // --- Dynamic Menu Card from Google Sheets ---
     async function loadMenu() {
@@ -787,7 +788,7 @@
 
     loadMenu();
 
-    // --- Pre-Booking Form ---
+    // --- Pre-Booking Form (Saves to Google Sheet + Opens WhatsApp) ---
     const today = new Date();
     const tomorrow = new Date(today);
     tomorrow.setDate(today.getDate() + 1);
@@ -802,11 +803,25 @@
 
       btn.disabled = true;
       status.className = "loading";
-      status.textContent = "Sending your pre-booking request...";
+      status.textContent = "Preparing your pre-booking & opening WhatsApp...";
+
+      const fd = new FormData(form);
+      const data = Object.fromEntries(fd.entries());
+
+      const waMessage = [
+        "*New Pre-Booking Request — Hotel Lamje Badhu*",
+        `Name: ${data.guestName}`,
+        `Mobile: ${data.mobileNumber}`,
+        `Guests: ${data.numGuests}`,
+        `Check-In: ${data.checkInDate}`,
+        `Check-Out: ${data.checkOutDate}`,
+        `Preferred Room: ${data.roomNo}`,
+        `Special Request / Email: ${data.notes || "None"}`
+      ].join("\n");
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
 
       try {
-        const fd = new FormData(form);
-        const data = Object.fromEntries(fd.entries());
         const payload = {
           action: "prebook",
           roomNo: data.roomNo,
@@ -828,16 +843,15 @@
           mode: "no-cors",
           body: JSON.stringify(payload)
         });
-
+      } catch (err) {
+        // Still proceed to WhatsApp even if the background sheet request fails
+      } finally {
+        window.open(waUrl, "_blank", "noopener,noreferrer");
         status.className = "success";
-        status.textContent = "Pre-booking request received! Our reception team will confirm shortly.";
+        status.innerHTML = `Pre-booking saved! If WhatsApp didn't open automatically, <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline;">tap here to send on WhatsApp</a>.`;
         form.reset();
         document.getElementById("pbCheckIn").value = today.toISOString().split("T")[0];
         document.getElementById("pbCheckOut").value = tomorrow.toISOString().split("T")[0];
-      } catch (err) {
-        status.className = "error";
-        status.textContent = "Could not send request. Please try again.";
-      } finally {
         btn.disabled = false;
       }
     });
