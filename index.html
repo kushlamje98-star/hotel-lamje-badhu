@@ -105,20 +105,45 @@
       font-size: 0.84rem !important;
     }
 
-    /* Hero */
+    /* Hero Slideshow */
     .hero {
       position: relative;
       min-height: 78vh;
       display: flex;
       align-items: center;
-      background:
-        linear-gradient(105deg, rgba(10, 20, 29, 0.92) 0%, rgba(16, 31, 43, 0.72) 55%, rgba(10, 20, 29, 0.5) 100%),
-        radial-gradient(circle at 75% 30%, rgba(201, 162, 75, 0.22), transparent 50%),
-        url("https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1800&q=80") center/cover no-repeat;
       border-bottom: 1px solid var(--border);
-      padding: 64px 20px;
+      padding: 64px 20px 84px;
+      overflow: hidden;
+    }
+    .hero-slides {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 1.1s ease-in-out, transform 6s ease-out;
+    }
+    .hero-slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(105deg, rgba(10, 20, 29, 0.92) 0%, rgba(16, 31, 43, 0.72) 55%, rgba(10, 20, 29, 0.48) 100%),
+        radial-gradient(circle at 75% 30%, rgba(201, 162, 75, 0.2), transparent 50%);
     }
     .hero-inner {
+      position: relative;
+      z-index: 2;
       max-width: 1180px;
       margin: 0 auto;
       width: 100%;
@@ -177,6 +202,75 @@
     }
     .btn-outline:hover { background: var(--gold-soft); }
 
+    /* Slideshow Controls */
+    .slide-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 162, 75, 0.45);
+      background: rgba(10, 20, 29, 0.55);
+      color: var(--gold-light);
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .slide-arrow:hover {
+      background: rgba(201, 162, 75, 0.22);
+      border-color: var(--gold);
+    }
+    .slide-arrow.prev { left: 16px; }
+    .slide-arrow.next { right: 16px; }
+    .slide-dots {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(10, 20, 29, 0.52);
+      border: 1px solid rgba(201, 162, 75, 0.25);
+      backdrop-filter: blur(6px);
+    }
+    .slide-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: rgba(246, 244, 239, 0.35);
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .slide-dot.active {
+      width: 28px;
+      background: var(--gold);
+    }
+    .slide-caption {
+      position: absolute;
+      bottom: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      opacity: 0.9;
+      white-space: nowrap;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+
     /* Sections */
     .section {
       max-width: 1180px;
@@ -209,6 +303,7 @@
     }
     @media (max-width: 900px) {
       .two-col { grid-template-columns: 1fr; }
+      .slide-arrow { display: none; }
     }
 
     .panel-card {
@@ -330,8 +425,7 @@
       font-size: 1.2rem;
       color: #fff;
     }
-    .room-body p { margin: 0 0 12px; font-size: 0.86rem; color: var(--text-muted); }
-    .room-rate { color: var(--gold); font-weight: 700; font-size: 0.95rem; }
+    .room-body p { margin: 0; font-size: 0.86rem; color: var(--text-muted); }
 
     footer {
       border-top: 1px solid var(--border);
@@ -365,6 +459,28 @@
   </header>
 
   <section id="top" class="hero">
+    <div class="hero-slides" id="heroSlides">
+      <!-- 2. Takmak Tok in Monsoon Mist -->
+      <div class="hero-slide active" data-caption="Takmak Tok in Monsoon Mist" style="background-image:url('https://api.hireacamp.com/api/external/image?name=discovery%2Fimages%2Fplaces%2Ftakmak-tok%2Fai-season-1794769962996471271.jpg&size=1024');"></div>
+      <!-- 3. Maha Darwaja (Grand Gate) -->
+      <div class="hero-slide" data-caption="Maha Darwaja (Grand Gate)" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/4/4e/Maha_Darwaza_%28Grand_Gate%29%2C_Raigad_Fort.jpg');"></div>
+      <!-- 4. Jagadishwar Temple Complex -->
+      <div class="hero-slide" data-caption="Jagadishwar Temple Complex" style="background-image:url('https://pilgrimdata.in/wp-content/uploads/2025/07/6-41.jpg');"></div>
+      <!-- 5. Shivaji Maharaj Samadhi -->
+      <div class="hero-slide" data-caption="Chhatrapati Shivaji Maharaj Samadhi" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/7/7a/Chhatrapati_Shivaji_Maharaj_Samadhi_Raigad.jpg');"></div>
+      <!-- 6. Gangasagar Lake -->
+      <div class="hero-slide" data-caption="Gangasagar Lake, Raigad Fort" style="background-image:url('https://media.istockphoto.com/id/1244751359/photo/gangasagar-lake-raigad-fort-maharashtra-india.jpg?s=170667a&w=0&k=20&c=eZNQpcMvmb-TLmsTEZHp2je3t8ASH9qU6ucIA0bu8KM=');"></div>
+      <!-- 7. Sahyadri Monsoon Ridge -->
+      <div class="hero-slide" data-caption="Sahyadri Monsoon Ridge" style="background-image:url('https://vl-prod-static.b-cdn.net/system/images/000/601/187/214113db8f204cb1d997873469dd154b/original/rajgad_adventure_geek.jpg');"></div>
+      <!-- 8. Raigad Ropeway View -->
+      <div class="hero-slide" data-caption="Raigad Ropeway View" style="background-image:url('https://raigadropeway.com/images/Ropeway_1.jpg');"></div>
+    </div>
+
+    <div class="hero-overlay"></div>
+
+    <button class="slide-arrow prev" id="prevSlide" aria-label="Previous photo">&#8249;</button>
+    <button class="slide-arrow next" id="nextSlide" aria-label="Next photo">&#8250;</button>
+
     <div class="hero-inner">
       <span class="kicker">Raigad • Mountain View Heritage Stay</span>
       <h1>Majestic Heights &amp; Unmatched Hospitality</h1>
@@ -375,6 +491,9 @@
         <a href="checkin.html" class="btn-outline">Digital Check-In Portal</a>
       </div>
     </div>
+
+    <div class="slide-caption" id="slideCaption">Takmak Tok in Monsoon Mist</div>
+    <div class="slide-dots" id="slideDots"></div>
   </section>
 
   <!-- Rooms Section -->
@@ -386,33 +505,30 @@
     </div>
     <div class="rooms-grid">
       <div class="room-card">
-        <div class="room-img" style="background-image:url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80');"></div>
+        <div class="room-img" style="background-image:url('room-1.jpg');"></div>
         <div class="room-body">
-          <h4>Deluxe Mountain View</h4>
-          <p>Rooms 101 – 102 • Cozy double bed, attached bath, and scenic hill views.</p>
-          <div class="room-rate">₹1,500 – ₹2,000 / night</div>
+          <h4>Rooms 101 – 102</h4>
+          <p>Comfortable double bed, attached bath, and scenic Sahyadri hill views.</p>
         </div>
       </div>
       <div class="room-card">
-        <div class="room-img" style="background-image:url('https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80');"></div>
+        <div class="room-img" style="background-image:url('room-2.jpg');"></div>
         <div class="room-body">
-          <h4>Family Valley Suite</h4>
-          <p>Rooms 103 – 104 • Spacious layout ideal for groups and families.</p>
-          <div class="room-rate">₹2,500 / night</div>
+          <h4>Rooms 103 – 104</h4>
+          <p>Comfortable double bed, attached bath, and scenic Sahyadri hill views.</p>
         </div>
       </div>
       <div class="room-card">
-        <div class="room-img" style="background-image:url('https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=80');"></div>
+        <div class="room-img" style="background-image:url('room-3.jpg');"></div>
         <div class="room-body">
-          <h4>Heritage Standard</h4>
-          <p>Rooms 105 – 106 • Peaceful stay with quick access to the dining deck.</p>
-          <div class="room-rate">₹1,500 / night</div>
+          <h4>Rooms 105 – 106</h4>
+          <p>Comfortable double bed, attached bath, and scenic Sahyadri hill views.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Pre-Booking & Menu Card Section -->
+  <!-- Pre-Booking & Dynamic Menu Card Section -->
   <section id="booking" class="section" style="padding-top:20px;">
     <div class="two-col">
 
@@ -459,12 +575,12 @@
             <label>Preferred Room</label>
             <select name="roomNo">
               <option value="Assign at Reception">Any Available Room</option>
-              <option value="Room 101">Room 101 (Deluxe Mountain View)</option>
-              <option value="Room 102">Room 102 (Deluxe Mountain View)</option>
-              <option value="Room 103">Room 103 (Family Valley Suite)</option>
-              <option value="Room 104">Room 104 (Family Valley Suite)</option>
-              <option value="Room 105">Room 105 (Heritage Standard)</option>
-              <option value="Room 106">Room 106 (Heritage Standard)</option>
+              <option value="Room 101">Room 101</option>
+              <option value="Room 102">Room 102</option>
+              <option value="Room 103">Room 103</option>
+              <option value="Room 104">Room 104</option>
+              <option value="Room 105">Room 105</option>
+              <option value="Room 106">Room 106</option>
             </select>
           </div>
 
@@ -478,43 +594,13 @@
         </form>
       </div>
 
-      <!-- Menu Card -->
+      <!-- Dynamic Menu Card (Loaded from Google Sheet 'Menu' Tab) -->
       <div id="menu" class="panel-card">
         <h3>Lamje Badhu Multi-Cuisine Menu Card</h3>
         <p class="panel-sub">Freshly prepared Konkani, Maharashtrian &amp; North Indian favorites.</p>
 
-        <div class="menu-grid">
-          <div class="menu-category">
-            <h4>Traditional Konkani Thali</h4>
-            <div class="menu-item"><span class="menu-name">Special Veg Thali</span><span class="menu-price">₹220</span></div>
-            <div class="menu-item"><span class="menu-name">Chicken Gavthi Thali</span><span class="menu-price">₹320</span></div>
-            <div class="menu-item"><span class="menu-name">Mutton Bhakri Thali</span><span class="menu-price">₹420</span></div>
-            <div class="menu-item"><span class="menu-name">Surmai / Pomfret Fish Thali</span><span class="menu-price">₹450</span></div>
-          </div>
-
-          <div class="menu-category">
-            <h4>Maharashtrian Specials</h4>
-            <div class="menu-item"><span class="menu-name">Pithla Bhakri &amp; Thecha</span><span class="menu-price">₹180</span></div>
-            <div class="menu-item"><span class="menu-name">Kanda Pohe / Upma</span><span class="menu-price">₹70</span></div>
-            <div class="menu-item"><span class="menu-name">Misal Pav</span><span class="menu-price">₹110</span></div>
-            <div class="menu-item"><span class="menu-name">Dal Tadka &amp; Jeera Rice</span><span class="menu-price">₹210</span></div>
-          </div>
-
-          <div class="menu-category">
-            <h4>Snacks &amp; Starters</h4>
-            <div class="menu-item"><span class="menu-name">Kanda Bhaji Plate</span><span class="menu-price">₹90</span></div>
-            <div class="menu-item"><span class="menu-name">Paneer Chilli / Crispy</span><span class="menu-price">₹240</span></div>
-            <div class="menu-item"><span class="menu-name">Chicken Dry / Sukka</span><span class="menu-price">₹280</span></div>
-            <div class="menu-item"><span class="menu-name">Roasted Papad / Masala</span><span class="menu-price">₹40</span></div>
-          </div>
-
-          <div class="menu-category">
-            <h4>Beverages &amp; Desserts</h4>
-            <div class="menu-item"><span class="menu-name">Sol Kadhi</span><span class="menu-price">₹60</span></div>
-            <div class="menu-item"><span class="menu-name">Special Masala Chai</span><span class="menu-price">₹30</span></div>
-            <div class="menu-item"><span class="menu-name">Fresh Kokam Sharbat</span><span class="menu-price">₹50</span></div>
-            <div class="menu-item"><span class="menu-name">Gulab Jamun (2 pcs)</span><span class="menu-price">₹70</span></div>
-          </div>
+        <div id="menuContainer" class="menu-grid">
+          <p style="color:var(--text-muted); font-size:0.9rem;">Loading menu...</p>
         </div>
       </div>
 
@@ -527,9 +613,86 @@
   </footer>
 
   <script>
+    // --- Hero Auto-Slideshow (Photos 2–8) ---
+    const slides = Array.from(document.querySelectorAll(".hero-slide"));
+    const dotsContainer = document.getElementById("slideDots");
+    const captionEl = document.getElementById("slideCaption");
+    let currentSlide = 0;
+    let slideTimer;
+
+    slides.forEach((_, idx) => {
+      const dot = document.createElement("button");
+      dot.className = "slide-dot" + (idx === 0 ? " active" : "");
+      dot.setAttribute("aria-label", "Go to slide " + (idx + 1));
+      dot.addEventListener("click", () => goToSlide(idx));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = Array.from(document.querySelectorAll(".slide-dot"));
+
+    function goToSlide(idx) {
+      slides[currentSlide].classList.remove("active");
+      dots[currentSlide].classList.remove("active");
+      currentSlide = (idx + slides.length) % slides.length;
+      slides[currentSlide].classList.add("active");
+      dots[currentSlide].classList.add("active");
+      captionEl.textContent = slides[currentSlide].dataset.caption || "";
+      resetTimer();
+    }
+
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+    function resetTimer() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(nextSlide, 5000);
+    }
+
+    document.getElementById("nextSlide").addEventListener("click", nextSlide);
+    document.getElementById("prevSlide").addEventListener("click", prevSlide);
+    resetTimer();
+
+    // --- Shared Google Apps Script URL ---
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby3awQd0t9Lifr598Az7o9Jw7XiXLhEzIKt9kuD5HpemIbjxzALKJHFbvbs9yRDGxa8/exec";
 
-    // Default dates to today & tomorrow
+    // --- Dynamic Menu Card from Google Sheets ---
+    async function loadMenu() {
+      const container = document.getElementById("menuContainer");
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const data = await res.json();
+        if (data.status !== "success" || !data.items.length) {
+          container.innerHTML = `<p style="color:var(--text-muted);">Menu will be updated shortly.</p>`;
+          return;
+        }
+
+        const grouped = {};
+        data.items.forEach(item => {
+          if (!grouped[item.category]) grouped[item.category] = [];
+          grouped[item.category].push(item);
+        });
+
+        container.innerHTML = Object.entries(grouped).map(([category, items]) => `
+          <div class="menu-category">
+            <h4>${category}</h4>
+            ${items.map(item => `
+              <div class="menu-item" style="flex-direction:column; align-items:stretch; gap:2px;">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px;">
+                  <span class="menu-name">${item.name}</span>
+                  <span class="menu-price">₹${item.price}</span>
+                </div>
+                ${item.description ? `<span style="font-size:0.78rem; color:var(--text-muted);">${item.description}</span>` : ""}
+              </div>
+            `).join("")}
+          </div>
+        `).join("");
+      } catch (err) {
+        container.innerHTML = `<p style="color:var(--text-muted);">Unable to load menu right now. Please refresh.</p>`;
+      }
+    }
+
+    loadMenu();
+
+    // --- Pre-Booking Form ---
     const today = new Date();
     const tomorrow = new Date(today);
     tomorrow.setDate(today.getDate() + 1);
