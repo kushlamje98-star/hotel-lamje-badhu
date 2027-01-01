@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "hotel-lamje-badhu",
     "public": ".",
     "ignore": [
       "firebase.json",
