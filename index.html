@@ -34,7 +34,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(10, 20, 29, 0.92);
+      background: rgba(10, 20, 29, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
@@ -105,7 +105,7 @@
       font-size: 0.84rem !important;
     }
 
-    /* Hero Slideshow (No Zoom, Crisp Fit) */
+    /* Hero Slideshow (Clear, No Zoom, Crisp Overlay) */
     .hero {
       position: relative;
       min-height: 78vh;
@@ -128,8 +128,8 @@
       background-repeat: no-repeat;
       opacity: 0;
       transform: none;
-      transition: opacity 1.1s ease-in-out;
-      image-rendering: -webkit-optimize-contrast;
+      transition: opacity 1s ease-in-out;
+      filter: contrast(1.06) saturate(1.08);
     }
     .hero-slide.active {
       opacity: 1;
@@ -139,8 +139,12 @@
       position: absolute;
       inset: 0;
       z-index: 1;
-      background:
-        linear-gradient(105deg, rgba(10, 20, 29, 0.88) 0%, rgba(16, 31, 43, 0.55) 55%, rgba(10, 20, 29, 0.25) 100%);
+      background: linear-gradient(
+        95deg,
+        rgba(10, 20, 29, 0.78) 0%,
+        rgba(10, 20, 29, 0.42) 48%,
+        rgba(10, 20, 29, 0.08) 100%
+      );
     }
     .hero-inner {
       position: relative;
@@ -157,6 +161,7 @@
       text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 14px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
     }
     .hero h1 {
       font-family: "Playfair Display", Georgia, serif;
@@ -165,12 +170,14 @@
       margin: 0 0 18px;
       max-width: 680px;
       color: #fff;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
     }
     .hero p {
       font-size: 1.04rem;
-      color: var(--text-muted);
+      color: rgba(255, 255, 255, 0.9);
       max-width: 560px;
       margin: 0 0 30px;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
     }
     .hero-actions {
       display: flex;
@@ -190,7 +197,7 @@
       display: inline-block;
     }
     .btn-outline {
-      background: transparent;
+      background: rgba(10, 20, 29, 0.45);
       color: var(--gold-light);
       border: 1px solid var(--gold);
       padding: 13px 26px;
@@ -267,9 +274,9 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--gold-light);
-      opacity: 0.9;
+      opacity: 0.95;
       white-space: nowrap;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
     }
 
     /* Sections */
@@ -414,7 +421,8 @@
       overflow: hidden;
     }
     .room-img {
-      height: 170px;
+      height: 190px;
+      background-color: #142636;
       background-size: cover;
       background-position: center;
       border-bottom: 1px solid var(--border);
@@ -506,21 +514,21 @@
     </div>
     <div class="rooms-grid">
       <div class="room-card">
-        <div class="room-img" style="background-image:url('room-1.jpg');"></div>
+        <div class="room-img" style="background-image:url('Room%201.jpeg');"></div>
         <div class="room-body">
           <h4>Rooms 101 – 102</h4>
           <p>Comfortable double bed, attached bath, and scenic Sahyadri hill views.</p>
         </div>
       </div>
       <div class="room-card">
-        <div class="room-img" style="background-image:url('room-2.jpg');"></div>
+        <div class="room-img" style="background-image:url('Room%202.jpeg');"></div>
         <div class="room-body">
           <h4>Rooms 103 – 104</h4>
           <p>Comfortable double bed, attached bath, and scenic Sahyadri hill views.</p>
         </div>
       </div>
       <div class="room-card">
-        <div class="room-img" style="background-image:url('room-3.jpg');"></div>
+        <div class="room-img" style="background-image:url('Room%203.jpeg');"></div>
         <div class="room-body">
           <h4>Rooms 105 – 106</h4>
           <p>Comfortable double bed, attached bath, and scenic Sahyadri hill views.</p>
