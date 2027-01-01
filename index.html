@@ -436,6 +436,59 @@
     }
     .room-body p { margin: 0; font-size: 0.86rem; color: var(--text-muted); }
 
+    /* Contact & Location Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    @media (max-width: 820px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-card {
+      background: linear-gradient(160deg, var(--navy) 0%, #142636 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .contact-role {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .contact-name {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.3rem;
+      color: #fff;
+      margin: 0 0 8px;
+    }
+    .contact-address {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+    }
+    .contact-phone {
+      display: inline-block;
+      color: var(--gold-light);
+      text-decoration: none;
+      font-size: 0.98rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: var(--gold-soft);
+      transition: background 0.2s;
+    }
+    .contact-phone:hover {
+      background: rgba(201, 162, 75, 0.28);
+    }
+
     footer {
       border-top: 1px solid var(--border);
       background: #070e15;
@@ -462,6 +515,7 @@
         <a href="#rooms">Rooms</a>
         <a href="#booking">Pre-Book</a>
         <a href="#menu">Menu Card</a>
+        <a href="#contact">Contact &amp; Map</a>
         <a href="checkin.html" class="nav-cta">Guest Check-In</a>
       </nav>
     </div>
@@ -497,7 +551,7 @@
       <div class="hero-actions">
         <a href="#booking" class="btn-gold">Pre-Book Your Stay</a>
         <a href="#menu" class="btn-outline">Explore Menu Card</a>
-        <a href="checkin.html" class="btn-outline">Digital Check-In Portal</a>
+        <a href="https://www.google.com/maps/dir//Hotel+Lamje+Bandhu+%E0%A4%B9%E0%A5%89%E0%A4%9F%E0%A5%87%E0%A4%B2+%E0%A4%B2%E0%A4%BE%E0%A4%AE%E0%A4%9C%E0%A5%87+%E0%A4%AC%E0%A4%82%E0%A4%A7%E0%A5%81,+Punade-wadi,+Punade+Tarf+Nate,+Maharashtra+402305/@19.0185472,73.0988544,12z/data=!4m8!4m7!1m0!1m5!1m1!1s0x3be829277e45b15f:0x99339c2245a4135f!2m2!1d73.3939686!2d18.2583342?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="btn-outline">Get Directions</a>
       </div>
     </div>
 
@@ -616,8 +670,40 @@
     </div>
   </section>
 
+  <!-- Contact & Location Section -->
+  <section id="contact" class="section" style="padding-top:10px;">
+    <div class="section-head">
+      <span class="kicker">Get In Touch</span>
+      <h2>Contact &amp; Location</h2>
+      <p>Call us directly for room availability and group bookings, or open Google Maps for step-by-step directions.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-role">Primary Contact</div>
+        <div class="contact-name">Ankush Lamje</div>
+        <a href="tel:+917744819148" class="contact-phone">+91 7744819148</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-role">Secondary Contact</div>
+        <div class="contact-name">Jitendra Lamje</div>
+        <a href="tel:+919422800854" class="contact-phone">+91 9422800854</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-role">Location</div>
+        <div class="contact-name">Find Us on Maps</div>
+        <p class="contact-address">Punade-wadi, Punade Tarf Nate, Maharashtra 402305</p>
+        <a href="https://www.google.com/maps/dir//Hotel+Lamje+Bandhu+%E0%A4%B9%E0%A5%89%E0%A4%9F%E0%A5%87%E0%A4%B2+%E0%A4%B2%E0%A4%BE%E0%A4%AE%E0%A4%9C%E0%A5%87+%E0%A4%AC%E0%A4%82%E0%A4%A7%E0%A5%81,+Punade-wadi,+Punade+Tarf+Nate,+Maharashtra+402305/@19.0185472,73.0988544,12z/data=!4m8!4m7!1m0!1m5!1m1!1s0x3be829277e45b15f:0x99339c2245a4135f!2m2!1d73.3939686!2d18.2583342?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="contact-phone">Open Google Maps</a>
+      </div>
+    </div>
+  </section>
+
   <footer>
-    <p><strong>Hotel Lamje Badhu</strong> • Raigad, Maharashtra</p>
+    <p><strong>Hotel Lamje Badhu</strong> • Punade-wadi, Punade Tarf Nate, Maharashtra 402305</p>
+    <p>
+      Ankush Lamje: <a href="tel:+917744819148">+91 7744819148</a> &nbsp;|&nbsp;
+      Jitendra Lamje: <a href="tel:+919422800854">+91 9422800854</a> &nbsp;|&nbsp;
+      <a href="https://www.google.com/maps/dir//Hotel+Lamje+Bandhu+%E0%A4%B9%E0%A5%89%E0%A4%9F%E0%A5%87%E0%A4%B2+%E0%A4%B2%E0%A4%BE%E0%A4%AE%E0%A4%9C%E0%A5%87+%E0%A4%AC%E0%A4%82%E0%A4%A7%E0%A5%81,+Punade-wadi,+Punade+Tarf+Nate,+Maharashtra+402305/@19.0185472,73.0988544,12z/data=!4m8!4m7!1m0!1m5!1m1!1s0x3be829277e45b15f:0x99339c2245a4135f!2m2!1d73.3939686!2d18.2583342?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Directions on Google Maps</a>
+    </p>
     <p>Already at reception? <a href="checkin.html">Open the Digital Guest Check-In Portal</a></p>
   </footer>
 
